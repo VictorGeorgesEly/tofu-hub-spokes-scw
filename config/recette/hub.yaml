@@ -1,0 +1,34 @@
+region: fr-par
+zone: fr-par-1
+
+organization_id: ""
+
+tags:
+  - "project:hub-spokes"
+  - "managed-by:opentofu"
+
+gateway_type: VPC-GW-S
+private_networks:
+  shared:
+    cidr: 10.0.1.0/24
+    attach_gateway: true
+
+iam:
+  groups:
+    - name: org-admin
+      description: "Accès total : toutes orgas + IAM + contenu des projects"
+      permission_set_names:
+        - AllPermissions
+        - OrganizationManager
+        - IAMManager
+      user_emails: []
+      application_ids: []
+
+    - name: org-manager
+      description: "Gestion org + IAM uniquement (pas d'accès aux contenus des projects)"
+      permission_set_names:
+        - OrganizationManager
+        - IAMManager
+        - BillingReadOnly
+      user_emails: []
+      application_ids: []

@@ -1,0 +1,21 @@
+name: app
+description: "Workloads applicatifs"
+
+private_networks:
+  main:
+    cidr: 10.0.2.0/24
+
+iam:
+  groups:
+    - name: admin
+      permission_set_names:
+        - AllProductsFullAccess
+        - ProjectManager
+      user_emails: []
+      application_ids: []
+
+    - name: readonly
+      permission_set_names:
+        - AllProductsReadOnly
+      user_emails: []
+      application_ids: []

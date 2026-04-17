@@ -1,0 +1,28 @@
+# OpenTofu / Terraform
+.terraform/
+.terraform-*/
+.terraform.lock.hcl
+*.tfstate
+*.tfstate.backup
+*.tfplan
+crash.log
+override.tf
+override.tf.json
+*_override.tf
+*_override.tf.json
+
+# Variables contenant des secrets
+*.auto.tfvars
+secrets.tfvars
+.env
+.env.local
+.env.*.local
+
+# IDE / outillage local
+.idea/
+.vscode/
+.claude/
+*.swp
+
+# OS
+.DS_Store
